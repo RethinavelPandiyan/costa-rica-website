@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>Costa Rica — Pura Vida</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+
+    /* ══════════════════════════════════════
+       RESET
+    ══════════════════════════════════════ */
+    *,
+    *::before,
+    *::after{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    :root{
+
+      /* GREEN THEME */
+      --green:#2ecc71;
+      --green-mid:#1db954;
+      --green-dark:#0e7a3c;
+      --green-deep:#053c17;
+      --green-glow:rgba(46,204,113,0.55);
+
+      --font:'Roboto',sans-serif;
+      --nav-h:68px;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:var(--font);
+      background:#000;
+      color:#fff;
+      overflow-x:hidden;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    ul{
+      list-style:none;
+    }
+
+    /* ══════════════════════════════════════
+       NAVBAR
+    ══════════════════════════════════════ */
+
+    .navbar{
+      position:fixed;
+      top:0;
+      left:0;
+      right:0;
+
+      z-index:1000;
+
+      height:var(--nav-h);
+
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+
+      padding:0 3rem;
+
+      transition:
+      background .4s ease,
+      backdrop-filter .4s ease;
+    }
+
+    .navbar.scrolled{
+      background:rgba(4,16,8,.82);
+      backdrop-filter:blur(18px);
+
+      border-bottom:1px solid rgba(46,204,113,.15);
+    }
+
+    .nav-logo{
+      font-size:1.4rem;
+      font-weight:700;
+      letter-spacing:3px;
+      text-transform:uppercase;
+
+      text-shadow:0 0 25px rgba(46,204,113,.45);
+    }
+
+    .nav-links{
+      display:flex;
+      align-items:center;
+      gap:2.5rem;
+    }
+
+    .nav-link{
+      position:relative;
+
+      font-size:.82rem;
+      font-weight:500;
+
+      letter-spacing:2px;
+      text-transform:uppercase;
+
+      color:rgba(255,255,255,.72);
+
+      padding-bottom:5px;
+
+      transition:color .3s ease;
+    }
+
+    .nav-link::after{
+      content:'';
+
+      position:absolute;
+      left:0;
+      bottom:0;
+
+      width:100%;
+      height:2px;
+
+      background:var(--green);
+
+      transform:scaleX(0);
+      transform-origin:left;
+
+      transition:transform .3s ease;
+
+      box-shadow:0 0 10px var(--green-glow);
+    }
+
+    .nav-link:hover,
+    .nav-link.active{
+      color:var(--green);
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after{
+      transform:scaleX(1);
+    }
+
+    /* ══════════════════════════════════════
+       HAMBURGER
+    ══════════════════════════════════════ */
+
+    .hamburger{
+      display:none;
+      flex-direction:column;
+      gap:5px;
+
+      background:none;
+      border:none;
+
+      cursor:pointer;
+
+      z-index:1001;
+    }
+
+    .hamburger span{
+      width:24px;
+      height:2px;
+
+      background:#fff;
+
+      transition:.3s;
+    }
+
+    .hamburger.open span:nth-child(1){
+      transform:translateY(7px) rotate(45deg);
+      background:var(--green);
+    }
+
+    .hamburger.open span:nth-child(2){
+      opacity:0;
+    }
+
+    .hamburger.open span:nth-child(3){
+      transform:translateY(-7px) rotate(-45deg);
+      background:var(--green);
+    }
+
+    /* ══════════════════════════════════════
+       MOBILE MENU
+    ══════════════════════════════════════ */
+
+    .mobile-menu{
+      position:fixed;
+      inset:0;
+
+      background:rgba(0,0,0,.96);
+
+      z-index:999;
+
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+
+      gap:2rem;
+
+      opacity:0;
+      pointer-events:none;
+
+      transition:opacity .35s ease;
+    }
+
+    .mobile-menu.open{
+      opacity:1;
+      pointer-events:all;
+    }
+
+    .mobile-nav-link{
+      font-size:1.5rem;
+      letter-spacing:4px;
+      text-transform:uppercase;
+
+      color:rgba(255,255,255,.72);
+
+      transition:.3s ease;
+    }
+
+    .mobile-nav-link:hover{
+      color:var(--green);
+      transform:translateX(5px);
+    }
+
+    /* ══════════════════════════════════════
+       HERO SECTION
+    ══════════════════════════════════════ */
+
+    .hero{
+      position:relative;
+
+      width:100%;
+      height:100vh;
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+
+      overflow:hidden;
+    }
+
+    .video-wrapper{
+      position:absolute;
+      inset:0;
+      z-index:0;
+    }
+
+    .bg-video{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    .video-overlay{
+      position:absolute;
+      inset:0;
+
+      background:
+      linear-gradient(
+      to bottom,
+      rgba(0,0,0,.35),
+      rgba(0,0,0,.82)
+      );
+    }
+
+    .hero-content{
+      position:relative;
+      z-index:2;
+
+      text-align:center;
+
+      padding:0 1rem;
+
+      animation:fadeUp 1.2s ease both;
+    }
+
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(30px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    .hero-eyebrow{
+      font-size:clamp(1rem,2vw,1.8rem);
+      font-weight:500;
+
+      letter-spacing:8px;
+      text-transform:uppercase;
+
+      color:var(--green);
+
+      margin-bottom:1rem;
+
+      text-shadow:0 0 20px var(--green-glow);
+    }
+
+    .hero-title{
+      font-size:clamp(3.5rem,10vw,7.5rem);
+      font-weight:900;
+
+      line-height:1;
+
+      text-shadow:
+      0 5px 40px rgba(0,0,0,.8),
+      0 0 80px rgba(46,204,113,.12);
+    }
+
+    .hero-tagline{
+      margin-top:1.2rem;
+
+      max-width:500px;
+
+      color:rgba(255,255,255,.7);
+
+      line-height:1.8;
+
+      font-size:1rem;
+    }
+
+    /* BUTTON */
+
+    .explore-btn{
+      margin-top:2rem;
+
+      display:inline-flex;
+      align-items:center;
+      gap:.6rem;
+
+      height:48px;
+      padding:0 2rem;
+
+      border-radius:999px;
+
+      border:1.5px solid rgba(255,255,255,.45);
+
+      font-size:.82rem;
+      font-weight:600;
+
+      letter-spacing:2px;
+      text-transform:uppercase;
+
+      transition:
+      transform .3s ease,
+      background .3s ease,
+      border-color .3s ease,
+      box-shadow .3s ease;
+    }
+
+    .explore-btn svg{
+      width:14px;
+      height:14px;
+
+      stroke:currentColor;
+      fill:none;
+      stroke-width:2;
+    }
+
+    .explore-btn:hover{
+      background:var(--green);
+      border-color:var(--green);
+
+      transform:translateY(-4px);
+
+      box-shadow:
+      0 10px 30px rgba(46,204,113,.45),
+      0 0 50px rgba(46,204,113,.18);
+    }
+
+    /* ══════════════════════════════════════
+       GALLERY SECTION
+    ══════════════════════════════════════ */
+
+    .gallery-section{
+      padding:7rem 5%;
+
+      background:
+      radial-gradient(
+      circle at top,
+      rgba(46,204,113,.08),
+      transparent 40%
+      ),
+      #000;
+    }
+
+    .gallery-header{
+      text-align:center;
+      margin-bottom:4rem;
+    }
+
+    .gallery-eyebrow{
+      color:var(--green);
+
+      font-size:.9rem;
+      letter-spacing:5px;
+      text-transform:uppercase;
+
+      margin-bottom:1rem;
+    }
+
+    .gallery-title{
+      font-size:clamp(2.5rem,5vw,4rem);
+      font-weight:800;
+
+      margin-bottom:1rem;
+
+      text-shadow:0 0 30px rgba(46,204,113,.15);
+    }
+
+    .gallery-subtitle{
+      max-width:700px;
+      margin:auto;
+
+      color:rgba(255,255,255,.65);
+
+      line-height:1.8;
+    }
+
+    .gallery-grid{
+      display:grid;
+
+      grid-template-columns:
+      repeat(auto-fit,minmax(280px,1fr));
+
+      gap:1.5rem;
+    }
+
+    .gallery-item{
+      position:relative;
+
+      overflow:hidden;
+
+      border-radius:20px;
+
+      background:#111;
+
+      border:1px solid rgba(46,204,113,.1);
+
+      transition:
+      transform .45s ease,
+      box-shadow .45s ease,
+      border-color .35s ease;
+    }
+
+    .gallery-item img{
+      width:100%;
+      height:320px;
+
+      object-fit:cover;
+
+      display:block;
+
+      transition:
+      transform .7s ease,
+      filter .5s ease;
+    }
+
+    .gallery-item::before{
+      content:'';
+
+      position:absolute;
+      inset:0;
+
+      background:
+      linear-gradient(
+      to top,
+      rgba(0,0,0,.55),
+      rgba(0,0,0,.08)
+      );
+
+      opacity:0;
+
+      transition:opacity .4s ease;
+
+      z-index:1;
+    }
+
+    .gallery-item:hover{
+      transform:translateY(-10px);
+
+      border-color:rgba(46,204,113,.45);
+
+      box-shadow:
+      0 15px 40px rgba(46,204,113,.18),
+      0 0 50px rgba(46,204,113,.1);
+    }
+
+    .gallery-item:hover img{
+      transform:scale(1.08);
+      filter:brightness(1.08);
+    }
+
+    .gallery-item:hover::before{
+      opacity:1;
+    }
+
+    /* ══════════════════════════════════════
+       SIMPLE SECTIONS
+    ══════════════════════════════════════ */
+
+    .simple-section{
+      padding:6rem 5%;
+
+      text-align:center;
+
+      background:#050505;
+
+      border-top:
+      1px solid rgba(46,204,113,.08);
+    }
+
+    .simple-section h2{
+      font-size:clamp(2rem,5vw,3.5rem);
+
+      margin-bottom:1.5rem;
+
+      color:var(--green);
+
+      text-shadow:
+      0 0 25px rgba(46,204,113,.18);
+    }
+
+    .simple-section p{
+      max-width:700px;
+      margin:auto;
+
+      color:rgba(255,255,255,.68);
+
+      line-height:1.9;
+      font-size:1rem;
+    }
+
+    /* ══════════════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════════════ */
+
+    @media(max-width:768px){
+
+      .navbar{
+        padding:0 1.2rem;
+      }
+
+      .nav-links{
+        display:none;
+      }
+
+      .hamburger{
+        display:flex;
+      }
+
+      .gallery-grid{
+        grid-template-columns:1fr;
+      }
+
+      .gallery-item img{
+        height:260px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- ══════════════════════════════
+       NAVBAR
+  ══════════════════════════════ -->
+
+  <nav class="navbar" id="navbar">
+
+    <div class="nav-logo">
+      Costa Rica
+    </div>
+
+    <ul class="nav-links">
+
+      <li>
+        <a href="#home" class="nav-link active">
+          Home
+        </a>
+      </li>
+
+      <li>
+        <a href="#gallery" class="nav-link">
+          Gallery
+        </a>
+      </li>
+
+      <li>
+        <a href="#contact" class="nav-link">
+          Contact
+        </a>
+      </li>
+
+      <li>
+        <a href="#about" class="nav-link">
+          About Us
+        </a>
+      </li>
+
+    </ul>
+
+    <button
+      class="hamburger"
+      id="hamburger"
+      aria-label="Open Menu"
+      aria-expanded="false"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+  </nav>
+
+  <!-- MOBILE MENU -->
+
+  <div class="mobile-menu" id="mobileMenu">
+
+    <a href="#home" class="mobile-nav-link">
+      Home
+    </a>
+
+    <a href="#gallery" class="mobile-nav-link">
+      Gallery
+    </a>
+
+    <a href="#contact" class="mobile-nav-link">
+      Contact
+    </a>
+
+    <a href="#about" class="mobile-nav-link">
+      About Us
+    </a>
+
+  </div>
+
+  <!-- ══════════════════════════════
+       HERO SECTION
+  ══════════════════════════════ -->
+
+  <section class="hero" id="home">
+
+    <div class="video-wrapper">
+
+      <video
+        class="bg-video"
+        autoplay
+        muted
+        loop
+        playsinline
+      >
+
+        <!-- ADD YOUR VIDEO FILE HERE -->
+        <source src="cost-rica-intro.mp4" type="video/mp4">
+
+      </video>
+
+      <div class="video-overlay"></div>
+
+    </div>
+
+    <div class="hero-content">
+
+      <p class="hero-eyebrow">
+        Welcome To
+      </p>
+
+      <h1 class="hero-title">
+        Costa Rica
+      </h1>
+
+      <p class="hero-tagline">
+        Where the rainforest meets the sea — pure life awaits.
+      </p>
+
+      <a href="#gallery" class="explore-btn">
+
+        Explore Now
+
+        <svg viewBox="0 0 24 24">
+          <line x1="5" y1="12" x2="19" y2="12"/>
+          <polyline points="12 5 19 12 12 19"/>
+        </svg>
+
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- ══════════════════════════════
+       GALLERY SECTION
+  ══════════════════════════════ -->
+
+  <section class="gallery-section" id="gallery">
+
+    <div class="gallery-header">
+
+      <p class="gallery-eyebrow">
+        Explore Nature
+      </p>
+
+      <h2 class="gallery-title">
+        Costa Rica Gallery
+      </h2>
+
+      <p class="gallery-subtitle">
+        Discover breathtaking rainforests, waterfalls, beaches, and wildlife.
+      </p>
+
+    </div>
+
+    <div class="gallery-grid">
+
+      <!-- 15 IMAGES -->
+
+      <div class="gallery-item">
+        <img src="marcelo-villalobos-qH635B_agHg-unsplash.jpg" alt="">
+      </div>
+
+      <div class="gallery-item">
+        <img src="selina-bubendorfer-X3zFdLVQLKE-unsplash.jpg" alt="">
+      </div>
+
+      <div class="gallery-item">
+        <img src="etienne-delorieux-e5sp18O40yA-unsplash.jpg" alt="">
+      </div>
+
+      <div class="gallery-item">
+        <img src="zdenek-machacek-46tBp3bP8LQ-unsplash.jpg" alt="">
+      </div>
+
+      <div class="gallery-item">
+        <img src="frames-for-your-heart-1aPFk4UV5Ec-unsplash.jpg" alt="">
+      </div>
+
+      <div class="gallery-item">
+        <img src="luis-diego-aguilar-4hl866ST7kI-unsplash.jpg" alt="">
+      </div>
+
+      <div class="gallery-item">
+        <img src="cosmic-timetraveler-LgrGHYZzBSk-unsplash.jpg" alt="">
+      </div>
+
+      <div class="gallery-item">
+        <img src="atanas-malamov-xGhaXZtQb1s-unsplash.jpg" alt="">
+      </div>
+
+      <div class="gallery-item">
+        <img src="zdenek-machacek-HYTwWSE5ztw-unsplash.jpg" alt="">
+      </div>
+
+      <div class="gallery-item">
+        <img src="adrian-valverde--TvZ6VB915M-unsplash.jpg" alt="">
+      </div>
+
+      <div class="gallery-item">
+        <img src="juliana-barquero-sDjyonpaCEc-unsplash.jpg" alt="">
+      </div>
+
+      <div class="gallery-item">
+        <img src="alex-ip-wFNNzXgo0Do-unsplash.jpg" alt="">
+      </div>
+
+      <div class="gallery-item">
+        <img src="vincent-branciforti-g0zUgpRaAcs-unsplash.jpg" alt="">
+      </div>
+
+      <div class="gallery-item">
+        <img src="samuel-charron-7C7jwyZnVlg-unsplash.jpg" alt="">
+      </div>
+
+      <div class="gallery-item">
+        <img src="fabio-fistarol-wuQ-lu8roR4-unsplash.jpg" alt="">
+      </div>
+      <div class="gallery-item">
+        <img src="istockphoto-867213638-170667a.jpg" alt="">
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ══════════════════════════════
+       ABOUT SECTION
+  ══════════════════════════════ -->
+
+  <section class="simple-section" id="about">
+
+    <h2>About Us</h2>
+
+    <p>
+      Costa Rica is one of the world’s most beautiful tropical destinations,
+  known for its lush rainforests, stunning beaches, exotic wildlife,
+  and breathtaking waterfalls. Located in Central America, this paradise
+  offers unforgettable adventures including volcano hikes, surfing,
+  jungle exploration, and eco-tourism experiences. With its peaceful
+  atmosphere and the famous “Pura Vida” lifestyle, Costa Rica welcomes
+  travelers to relax, explore nature, and experience pure happiness.
+    </p>
+
+  </section>
+
+  <!-- ══════════════════════════════
+       CONTACT SECTION
+  ══════════════════════════════ -->
+
+  <section class="simple-section" id="contact">
+
+    <h2>Contact</h2>
+
+    <p>
+  Ready to explore the beauty of Costa Rica? Whether you're planning
+  your next tropical getaway, seeking adventure in the rainforest,
+  or looking for a relaxing beach escape, we’re here to help you
+  create unforgettable travel experiences. Reach out to us for
+  destination guides, travel support, and personalized recommendations.
+</p>
+
+<br><br>
+
+<p>
+  Email: travel@costarica.com
+</p>
+
+<br>
+
+<p>
+  Phone: +1 234 567 890
+</p>
+
+  </section>
+
+  <!-- ══════════════════════════════
+       JAVASCRIPT
+  ══════════════════════════════ -->
+
+  <script>
+
+    'use strict';
+
+    /* NAVBAR GLASS EFFECT */
+
+    const navbar =
+    document.getElementById('navbar');
+
+    window.addEventListener('scroll', () => {
+
+      navbar.classList.toggle(
+      'scrolled',
+      window.scrollY > 50
+      );
+
+    });
+
+    /* MOBILE MENU */
+
+    const hamburger =
+    document.getElementById('hamburger');
+
+    const mobileMenu =
+    document.getElementById('mobileMenu');
+
+    function openMenu(){
+
+      hamburger.classList.add('open');
+      mobileMenu.classList.add('open');
+
+      document.body.style.overflow='hidden';
+    }
+
+    function closeMenu(){
+
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+
+      document.body.style.overflow='';
+    }
+
+    hamburger.addEventListener('click',()=>{
+
+      if(hamburger.classList.contains('open')){
+        closeMenu();
+      }else{
+        openMenu();
+      }
+
+    });
+
+    document
+    .querySelectorAll('.mobile-nav-link')
+    .forEach(link=>{
+
+      link.addEventListener('click',()=>{
+        closeMenu();
+      });
+
+    });
+
+  </script>
+
+</body>
+</html>
